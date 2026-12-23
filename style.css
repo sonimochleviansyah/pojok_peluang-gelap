@@ -1,0 +1,50 @@
+:root{--kertas:#fbfdfb;--tinta:#14213d;--pudar:#56627a;--grid:47,143,107;--pena:#2447c5;--stabilo:#ffe14d;--merah:#c0342b;--garis:#cfdcd5;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;padding:0 clamp(14px,4vw,48px)}
+header,nav,main,footer{max-width:1120px;margin-inline:auto}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;padding:26px 0 14px}
+h1{margin:0;font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.035em}
+header p{margin:0;color:var(--pudar)}
+h2{font-size:1.35rem;letter-spacing:-.015em;margin:0 0 4px}
+nav{display:flex;flex-wrap:wrap;gap:0 28px;border-block:2px solid var(--tinta);padding:8px 0}
+.grup{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px}
+.grup>span{font-weight:700;margin:0 8px 6px 0}
+nav button{border:0;background:none;padding:4px 8px;display:grid;justify-items:center;font-size:.85rem;color:var(--pudar);min-width:74px}
+nav svg{width:56px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6}
+nav button:hover{color:var(--tinta)}
+nav button[aria-current=true]{color:var(--tinta);background:var(--stabilo);font-weight:700}
+.kerja{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
+section{padding:28px 0;border-bottom:1px solid var(--garis)}
+section>p,form>p{margin:0 0 12px;color:var(--pudar);max-width:70ch}
+label{display:block;font-size:.9rem;font-weight:500;margin-bottom:10px}
+input,select,textarea{display:block;width:100%;font:inherit;color:inherit;background:#fff;border:0;border-bottom:2px solid var(--tinta);padding:6px 4px;border-radius:0}
+input[type=range]{border:0;background:none;accent-color:var(--pena);width:160px}
+textarea{border:1.5px solid var(--tinta);margin-bottom:10px;max-width:720px}
+.ab{display:flex;gap:14px}.ab label{flex:1}
+button{font:inherit;font-weight:500;cursor:pointer;background:#fff;color:var(--tinta);border:1.5px solid var(--tinta);padding:7px 14px;border-radius:3px}
+button.utama{background:var(--pena);border-color:var(--pena);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--merah);outline-offset:2px}
+#galat{color:var(--merah);font-weight:700;margin-top:10px}
+.milimeter,#grafik,#simgrafik{background-color:#fff;background-image:linear-gradient(rgba(var(--grid),.32) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--grid),.32) 1px,transparent 1px),linear-gradient(rgba(var(--grid),.12) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--grid),.12) 1px,transparent 1px);background-size:50px 50px,50px 50px,10px 10px,10px 10px;border:1.5px solid rgba(var(--grid),.6)}
+#grafik svg,#simgrafik svg{display:block;width:100%;height:auto}
+svg text{font:12px 'Schibsted Grotesk',sans-serif;fill:var(--tinta)}
+#jawab{font-size:clamp(1.3rem,3.4vw,2rem);font-weight:800;margin-bottom:10px;min-height:1.6em}
+#jawab span{background:linear-gradient(transparent 55%,var(--stabilo) 55%)}
+#statistik{display:flex;flex-wrap:wrap;gap:4px 24px;padding-top:10px}
+#langkah{padding-left:22px;margin:0}
+#langkah li{margin-bottom:14px}#langkah li::marker{font-weight:800;color:var(--merah)}
+.tex{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.kontrol{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.kontrol label{display:flex;align-items:center;gap:8px;margin:0}
+#percobaan{min-height:28px;display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-bottom:8px}
+.titik{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--pudar)}
+.titik.s{background:var(--merah);border-color:var(--merah)}
+#riwayat{padding-left:20px}
+#rangkuman{max-width:72ch;white-space:pre-wrap}
+#soal li{margin-bottom:20px;max-width:75ch}
+#soal .kunci{margin:8px 0;padding:8px 12px;border-left:4px solid var(--merah);background:#fff}
+#soal button{margin-right:8px}
+footer{padding:24px 0 40px;font-size:.85rem;color:var(--pudar)}
+@media(max-width:760px){.kerja{grid-template-columns:minmax(0,1fr);gap:20px}.grup>span{width:100%}}
+.tex .katex-display{text-align:left;margin:.3em 0}.tex .katex-display>.katex{text-align:left}

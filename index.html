@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lab Peluang: distribusi diskrit dan kontinu</title>
+<meta name="claude:search" content="Kalkulator distribusi probabilitas berbahasa Indonesia untuk normal, uniform, gamma, beta, binomial, hipergeometrik, geometrik, dan Poisson. Menampilkan rumus, grafik di kertas milimeter, langkah penyelesaian, simulasi, serta rangkuman dan soal studi kasus dari AI.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <h1>Lab Peluang</h1>
+  <p>Pilih bentuk distribusinya, isi angkanya, lalu lihat hitungannya.</p>
+</header>
+<nav id="menu" aria-label="Menu distribusi"></nav>
+<main>
+  <section class="kerja">
+    <form id="form" novalidate>
+      <h2 id="nama"></h2>
+      <p id="ket"></p>
+      <label class="contoh">Contoh soal<select id="contoh"></select></label>
+      <div id="params"></div>
+      <label>Yang ditanyakan<select id="tipe"></select></label>
+      <div class="ab">
+        <label id="la">a<input id="a" inputmode="decimal" autocomplete="off"></label>
+        <label id="lb">b<input id="b" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <button class="utama" type="submit">Hitung</button>
+      <p id="galat" role="alert"></p>
+    </form>
+    <div class="lembar">
+      <div id="jawab" aria-live="polite"></div>
+      <div id="grafik"></div>
+      <div id="statistik"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Langkah penyelesaian</h2>
+    <ol id="langkah"></ol>
+  </section>
+
+  <section>
+    <h2>Simulasi</h2>
+    <p>Percobaan acak dijalankan berulang. Batang biru lama-lama mendekati garis teori.</p>
+    <div class="kontrol">
+      <button type="button" id="main" class="utama">Jalankan</button>
+      <button type="button" id="ulang">Ulang dari nol</button>
+      <label>Kecepatan<input type="range" id="laju" min="1" max="100" value="15"></label>
+    </div>
+    <div id="percobaan"></div>
+    <div id="simgrafik"></div>
+    <p id="simangka"></p>
+  </section>
+
+  <section>
+    <h2>Baca soal cerita</h2>
+    <p>Tempel soal dari dosen. AI memilih distribusi dan mengisi formulirnya, hitungannya tetap dikerjakan web ini.</p>
+    <textarea id="cerita" rows="3" placeholder="Contoh: Rata-rata 4 panggilan masuk per menit. Berapa peluang ada 6 panggilan dalam 1 menit?"></textarea>
+    <button type="button" id="baca" class="utama">Isi formulir dari soal</button>
+    <p id="bacaket" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Rangkuman dan studi kasus</h2>
+    <p>Setiap hasil yang Anda hitung masuk ke daftar ini.</p>
+    <ul id="riwayat"></ul>
+    <div class="kontrol">
+      <button type="button" id="buat" class="utama">Buat rangkuman dan soal</button>
+      <button type="button" id="hapus">Kosongkan daftar</button>
+      <button type="button" id="unduh" hidden>Unduh (.md)</button>
+    </div>
+    <p id="aiket" role="status"></p>
+    <div id="rangkuman"></div>
+    <ol id="soal"></ol>
+  </section>
+</main>
+<footer>Materi acuan: Pertemuan 12, Distribusi Probabilitas. Angka dihitung dengan rumus; teks rangkuman dan cerita soal ditulis AI, jadi periksa lagi sebelum dikumpulkan.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="dist.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
