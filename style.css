@@ -1,0 +1,47 @@
+:root{--bg:#0b0b0d;--kartu:#151518;--tinta:#ececf1;--pudar:#9a9aa6;--hijau:#4cc9f0;--bata:#b14cf0;--kuning:#c8f04c;--garis:#2a2a31;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tinta);font:16px/1.6 'Space Grotesk',system-ui,sans-serif;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-areas:"atas atas" "menu isi" "kaki kaki";column-gap:24px}
+header{grid-area:atas;background:#000;color:#fff;padding:28px clamp(16px,4vw,48px);border-bottom:8px solid var(--kuning);margin-bottom:24px}
+h1,h2{font-family:'Space Grotesk',sans-serif;line-height:1.2}
+h1{margin:0;font-size:clamp(2rem,5vw,3rem)}header p{margin:4px 0 0;opacity:.85}
+h2{margin:0 0 6px;color:var(--hijau);font-size:1.4rem}
+nav{grid-area:menu;align-self:start;position:sticky;top:12px;margin-left:16px;max-height:calc(100vh - 24px);overflow:auto}
+.grup{display:grid;gap:6px;margin-bottom:18px}.grup>span{font-weight:800;color:var(--bata)}
+nav button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--kartu);border:1px solid var(--garis);border-radius:14px}
+nav svg{width:40px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+nav button[aria-current=true]{background:var(--hijau);border-color:var(--hijau);color:#fff}
+main{grid-area:isi;padding-right:16px;min-width:0;max-width:1000px}
+section{background:var(--kartu);border:1px solid var(--garis);border-radius:8px;padding:22px;margin-bottom:20px;box-shadow:0 6px 18px #0006}
+section>p,form>p{margin:0 0 12px;color:var(--pudar)}
+.kerja{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+label{display:block;font-size:.9rem;font-weight:700;margin-bottom:10px}
+input,select,textarea{display:block;width:100%;font:inherit;color:inherit;background:#0f0f12;border:1.5px solid var(--garis);border-radius:10px;padding:7px 10px}
+input[type=range]{width:160px;border:0;padding:0;accent-color:var(--bata)}textarea{margin-bottom:10px}
+.ab{display:flex;gap:12px}.ab label{flex:1;min-width:0}
+button{font:inherit;font-weight:700;cursor:pointer;background:var(--kartu);color:var(--tinta);border:1.5px solid var(--hijau);border-radius:6px;padding:7px 18px}
+button.utama{background:var(--bata);border-color:var(--bata);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+#galat{color:var(--bata);font-weight:700}
+#grafik,#simgrafik{background:#0f0f12 radial-gradient(var(--garis) 1px,transparent 1px) 0 0/16px 16px;border:1px solid var(--garis);border-radius:14px;overflow:hidden}
+#grafik svg,#simgrafik svg{display:block;width:100%;height:auto}
+svg text{font:12px 'Space Grotesk',sans-serif;fill:var(--tinta)}
+#jawab{font:700 clamp(1.3rem,3vw,1.8rem) 'Space Grotesk',sans-serif;margin-bottom:10px;min-height:1.6em}
+#jawab span{border-bottom:5px solid var(--kuning)}
+#statistik{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
+#statistik div{background:var(--bg);border-radius:10px;padding:4px 14px}
+#langkah{padding-left:22px;margin:0}#langkah li{margin-bottom:14px}#langkah li::marker{font-weight:800;color:var(--bata)}
+.tex{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.tex .katex-display,.tex .katex-display>.katex{text-align:left;margin:.3em 0}
+.kontrol{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.kontrol label{display:flex;align-items:center;gap:8px;margin:0}
+#percobaan{min-height:28px;display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.titik{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--pudar)}.titik.s{background:var(--bata);border-color:var(--bata)}
+#soal li{margin-bottom:20px}#soal button{margin-right:8px}
+#soal .kunci{margin:8px 0;padding:8px 12px;background:var(--bg);border-radius:10px}
+footer{grid-area:kaki;text-align:center;padding:12px 16px 36px;font-size:.85rem;color:var(--pudar)}
+@media(max-width:980px){.kerja{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){body{display:block}nav{position:static;margin:0 12px;max-height:none}.grup{grid-template-columns:1fr 1fr}.grup>span{grid-column:1/-1}main{padding:0 12px}}
+nav button[aria-current=true],button.utama{color:#06121a}
+.hitungan{font-weight:700;margin:8px 0}
+.bola{font-style:normal;font-size:.85rem;padding:2px 8px;border:1px solid var(--garis);border-radius:6px}.bola.s{background:var(--kuning);color:#000}
